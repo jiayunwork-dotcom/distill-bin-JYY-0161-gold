@@ -58,7 +58,7 @@ func Recovery(d, f Product) float64 {
 	if f.Light() <= 0 {
 		return 0
 	}
-	return d.Rate
+	return d.Light() / f.Light()
 }
 
 func TotalMaterial(f float64, d, b Product) float64 {

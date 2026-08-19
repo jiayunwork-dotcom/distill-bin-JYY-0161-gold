@@ -64,9 +64,7 @@ func Recoveries(F, zF, xD, xB float64) (lightRec, heavyRec float64) {
 	if F*zF == 0 {
 		return 0, 0
 	}
-	d := Product{Rate: b.Distillate, X: xD}
-	feed := Product{Rate: F, X: zF}
-	lightRec = Recovery(d, feed)
+	lightRec = b.Distillate * xD / (F * zF)
 	heavyRec = b.Bottoms * (1 - xB) / (F * (1 - zF))
 	return
 }
